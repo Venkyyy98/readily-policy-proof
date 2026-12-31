@@ -1,0 +1,19 @@
+body { margin: 0; background: #f6f7f9; color: #17202a; font: 15px/1.55 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+h1 { margin: 0; }
+.sub { color: #5b6673; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+button, .button { font: inherit; padding: 6px 14px; border: 1px solid #c5ccd5; border-radius: 6px; background: #fff; cursor: pointer; }
+.button { background: #17202a; color: #fff; border-color: #17202a; }
+button.on { background: #17202a; color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+article { background: #fff; border: 1px solid #e1e5ea; border-radius: 10px; padding: 16px; margin: 12px 0; }
+header { display: flex; gap: 10px; align-items: center; }
+.tag { padding: 1px 10px; border-radius: 99px; background: #e9ecf0; font-size: 13px; }
+.Yes { background: #d8f3df; color: #14532d; }
+.No { background: #fde2e1; color: #7f1d1d; }
+.NeedsReview { background: #fdf0c8; color: #713f12; }
+blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid #8b98a7; background: #f6f7f9; }
+cite { display: block; color: #5b6673; font-size: 13px; margin-top: 4px; }
+pre { white-space: pre-wrap; max-height: 320px; overflow: auto; font-size: 12px; background: #f6f7f9; padding: 12px; }
+.error { color: #a11212; }
