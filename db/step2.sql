@@ -11,3 +11,4 @@ create table if not exists answers (
   review text,  -- Alex: 'approved' or 'rejected'
   created_at timestamptz not null default now()
 );
+alter table answers add column if not exists topic text;

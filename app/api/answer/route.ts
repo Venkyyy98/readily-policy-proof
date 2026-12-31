@@ -1,20 +1,23 @@
 import OpenAI from "openai";
 import { findPages, judge } from "../../../lib/answer";
-import { db, SELECT_ANSWERS } from "../../../lib/db";
+import { ADD_TOPIC, db, SELECT_ANSWERS } from "../../../lib/db";
 
 export const maxDuration = 60;
 
 // One question per request, so no request runs long.
 export async function POST(req: Request) {
-  const { no, text, topic } = await req.json();
+  const { no, text, topic: sent } = await req.json();
   if (!Number.isInteger(no) || typeof text !== "string" || !text || text.length > 3000)
     return Response.json({ error: "Bad question." }, { status: 400 });
   try {
     const ai = new OpenAI({ maxRetries: 4 });
+    await db.query(ADD_TOPIC);
+    const saved = (await db.query("select topic from answers where question_no = $1", [no])).rows[0]?.topic;
+    const topic: string = typeof sent === "string" && sent ? sent.slice(0, 150) : saved ?? "";
     const client = await db.connect();
     let pages;
     try {
-      pages = await findPages(client, ai, text, typeof topic === "string" ? topic.slice(0, 150) : "");
+      pages = await findPages(client, ai, text, topic);
     } finally {
       client.release();
     }
@@ -27,6 +30,8 @@ export async function POST(req: Request) {
          page_no=$6, reason=$7, review=null, created_at=now()`,
       [no, text, a.answer, a.quote, a.policy_no, a.page_no, a.reason],
     );
+    // One form has one topic, so fill it in for answers saved without it.
+    if (topic) await db.query("update answers set topic = $1 where topic is null or topic = ''", [topic]);
     const { rows } = await db.query(`${SELECT_ANSWERS} where a.question_no = $1`, [no]);
     return Response.json({ answer: rows[0] });
   } catch (e) {

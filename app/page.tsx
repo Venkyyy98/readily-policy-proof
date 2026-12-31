@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, Highlighted, json } from "./shared";
 
-type Question = { no: number; text: string };
+type Question = { no: number; text: string; topic?: string };
 type Result = Question & {
   answer: "Yes" | "No" | "Needs Review";
   quote: string | null; policy_no: string | null; page_no: number | null;
@@ -28,7 +28,7 @@ export default function Home() {
     } catch {}
     api("/api/answers").then(({ answers }) => {
       keep(answers);
-      setQuestions((q) => (q.length ? q : answers.map((a: Result) => ({ no: a.no, text: a.text }))));
+      setQuestions((q) => (q.length ? q : answers.map((a: Result) => ({ no: a.no, text: a.text, topic: a.topic }))));
     }).catch((e) => setError(e.message));
   }, []);
 
