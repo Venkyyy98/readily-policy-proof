@@ -22,7 +22,7 @@ Create `.env` with `OPENAI_API_KEY` and `DATABASE_URL`, and put the policy PDFs 
 
 ```
 set -a; source .env; set +a
-pip install -r ingest/requirements.txt
+pip install -r ingest/packages.txt
 python ingest/ingest.py "data/ENG #4/Public Policies"
 python ingest/embed.py
 npm install
